@@ -10,12 +10,8 @@
 
 <body>
     <nav>
-        <div class="nav-group">
-            <a href="index.html" class="nav-logo-link">
-                <img src="godie_logo_transparentpiccola.png" class="nav-logo" alt="Logo">
-            </a>
-            <a href="index.html">HOME</a>
-        </div>
+        <a href="index.html" class="nav-logo-link" aria-label="Home"><img src="godie_logo_transparentpiccola.png" class="nav-logo" alt=""></a>
+        <div class="nav-links"><a href="aboutme.html" aria-current="page">ABOUT ME</a><a href="archive.html">ARCHIVE</a><a href="contact.html">CONTACT</a></div>
     </nav>
     <div class="container">
         <h1 class="page-title">ABOUT ME</h1>
@@ -25,6 +21,10 @@
             </div>
             <p class="content-text about-bio">Videomaker classe 1999 con base a Brescia.<br>Identifico il mio stile come
                 grezzo e crudo ma con<br>capacità di riuscire a portare anche prodotti morbidi<br>ed eleganti.</p>
+        </div>
+        <div class="collective">
+            <img src="logo_octa.png" alt="Logo di OCTA Creative Studio">
+            <p>Video editor e camera operator</p>
         </div>
     </div>
     <script src="cursor.js"></script>
@@ -46,7 +46,7 @@
                 ).join('');
                 return `<span style="display:inline-block;white-space:nowrap">${letters}</span>`;
             }).join('<span class="logo-char">&nbsp;</span>');
-        }).join('<br>');
+        }).join(' ');
 
         const chars = bioText.querySelectorAll('.logo-char');
 

@@ -10,9 +10,8 @@
 
 <body>
     <nav>
-        <a href="aboutme.html">ABOUT ME</a>
-        <a href="archive.html">ARCHIVE</a>
-        <a href="contact.html">CONTACT</a>
+        <a href="index.html" class="nav-logo-link" aria-label="Home"><img src="godie_logo_transparentpiccola.png" class="nav-logo" alt=""></a>
+        <div class="nav-links"><a href="aboutme.html">ABOUT ME</a><a href="archive.html">ARCHIVE</a><a href="contact.html">CONTACT</a></div>
     </nav>
     <div class="hero-home">
         <!-- VHS HUD corners -->
@@ -34,7 +33,7 @@
         <div class="video-frame">
             <!-- VIDEO 1: Random Loop YouTube -->
             <div class="video-container">
-                <iframe id="ytPlayerRandom"
+                <iframe referrerpolicy="strict-origin-when-cross-origin" id="ytPlayerRandom"
                     src="https://www.youtube.com/embed/RdKSgAYfN0s?autoplay=1&mute=1&controls=0&showinfo=0&rel=0&enablejsapi=1&vq=hd1080"
                     class="mini-video" frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -45,7 +44,7 @@
 
             <!-- VIDEO 2: YouTube -->
             <div class="video-container">
-                <iframe id="ytPlayer"
+                <iframe referrerpolicy="strict-origin-when-cross-origin" id="ytPlayer"
                     src="https://www.youtube.com/embed/OFxLYx2tUro?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&playlist=OFxLYx2tUro&enablejsapi=1&vq=hd1080"
                     class="mini-video" frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
