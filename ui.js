@@ -1,4 +1,4 @@
-// Accessibilità tastiera + prima sezione dell'archivio aperta
+// Accessibilità tastiera + sezioni dell'archivio aperte
 document.querySelectorAll('.accordion-header, .video-item').forEach(el => {
     el.tabIndex = 0;
     el.setAttribute('role', 'button');
@@ -6,4 +6,4 @@ document.querySelectorAll('.accordion-header, .video-item').forEach(el => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
     });
 });
-document.querySelector('.accordion-header')?.click();
+document.querySelectorAll('.accordion-header').forEach(el => el.click());
