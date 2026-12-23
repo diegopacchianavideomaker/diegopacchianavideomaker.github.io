@@ -49,8 +49,9 @@
         <div class="video-frame">
             <!-- VIDEO 1: Random Loop YouTube -->
             <div class="video-container">
-                <iframe referrerpolicy="strict-origin-when-cross-origin" id="ytPlayerRandom"
-                    src="https://www.youtube.com/embed/8VfQiftD_xE?autoplay=1&mute=1&controls=0&showinfo=0&rel=0&enablejsapi=1&vq=hd1080"
+                <button type="button" class="video-locked" aria-label="Attiva il video BTS Aperyshow"><img src="copertine/8VfQiftD_xE.jpg" alt=""><span>ATTIVA VIDEO</span></button>
+                <iframe hidden referrerpolicy="strict-origin-when-cross-origin" id="ytPlayerRandom" title="BTS Aperyshow"
+                    data-src="https://www.youtube.com/embed/8VfQiftD_xE?autoplay=1&mute=1&controls=0&showinfo=0&rel=0&enablejsapi=1&vq=hd1080"
                     class="mini-video" frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen>
@@ -60,8 +61,9 @@
 
             <!-- VIDEO 2: YouTube -->
             <div class="video-container">
-                <iframe referrerpolicy="strict-origin-when-cross-origin" id="ytPlayer"
-                    src="https://www.youtube.com/embed/_PquzF7tr60?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&playlist=_PquzF7tr60&enablejsapi=1&vq=hd1080"
+                <button type="button" class="video-locked" aria-label="Attiva il video Vegas Jones Fabrique"><img src="copertine/_PquzF7tr60.jpg" alt=""><span>ATTIVA VIDEO</span></button>
+                <iframe hidden referrerpolicy="strict-origin-when-cross-origin" id="ytPlayer" title="Vegas Jones Fabrique"
+                    data-src="https://www.youtube.com/embed/_PquzF7tr60?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&playlist=_PquzF7tr60&enablejsapi=1&vq=hd1080"
                     class="mini-video" frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowfullscreen>
@@ -72,9 +74,26 @@
         <a href="archive.html" class="home-cta">VIEW ALL WORKS</a>
     </div>
 
+    <footer class="site-footer">
+        <span>&copy; Diego Pacchiana</span>
+        <span>P.IVA 04701050983</span>
+        <a href="privacy.html">Privacy e cookie</a>
+        <button type="button" data-cookie-settings>Preferenze cookie</button>
+    </footer>
+    <script src="consent.js"></script>
+
     <!-- YouTube IFrame API & Loop Logic -->
-    <script src="https://www.youtube.com/iframe_api"></script>
     <script>
+        // I video si caricano solo dopo il consenso ai cookie
+        document.querySelectorAll('.video-locked').forEach(b => { b.onclick = () => cookieConsent.ask(() => { }); });
+        cookieConsent.whenGranted(() => {
+            document.querySelectorAll('.video-locked').forEach(b => { b.hidden = true; });
+            document.querySelectorAll('iframe[data-src]').forEach(f => { f.src = f.dataset.src; f.hidden = false; });
+            const api = document.createElement('script');
+            api.src = 'https://www.youtube.com/iframe_api';
+            document.head.append(api);
+        });
+
         var playerFixed, playerRandom;
 
         function onYouTubeIframeAPIReady() {

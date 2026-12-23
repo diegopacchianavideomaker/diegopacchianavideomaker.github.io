@@ -1,7 +1,21 @@
 /* RAW & CRUDE ESTHETIC - REFINED */
 
 /* Import Fonts: Syne (Artistic), Space Grotesk (Body), Space Mono (Tech Nav) */
-@import url('https://fonts.googleapis.com/css2?family=Archive&family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;600&family=Syne:wght@400;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+/* Caratteri salvati nel sito: nessuna richiesta a Google */
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 300; font-display: swap; src: url('fonts/ibm-plex-mono-300.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/ibm-plex-mono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/ibm-plex-mono-500.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/ibm-plex-mono-600.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/ibm-plex-mono-700.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 300; font-display: swap; src: url('fonts/space-grotesk-300.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/space-grotesk-300.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 600; font-display: swap; src: url('fonts/space-grotesk-300.woff2') format('woff2'); }
+@font-face { font-family: 'Space Mono'; font-style: italic; font-weight: 400; font-display: swap; src: url('fonts/space-mono-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/space-mono-400.woff2') format('woff2'); }
+@font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/space-mono-700.woff2') format('woff2'); }
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/syne-400.woff2') format('woff2'); }
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/syne-400.woff2') format('woff2'); }
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 800; font-display: swap; src: url('fonts/syne-400.woff2') format('woff2'); }
 
 /* Reset & Utilities */
 * {
@@ -892,3 +906,42 @@ a:focus-visible, [tabindex]:focus-visible { outline: 2px solid #f00; outline-off
 .collective-link { flex-shrink: 0; padding: 16px 20px; border: 1px solid #555; transition: border-color .2s, transform .2s; }
 .collective-link img { display: block; }
 .collective-link:hover, .collective-link:focus-visible { border-color: #f00; transform: scale(1.03); }
+/* ===== COOKIE E PIÈ DI PAGINA ===== */
+.site-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; padding: 20px 16px; border-top: 1px solid #333; font: 400 .75rem 'IBM Plex Mono', monospace; color: #999; }
+.site-footer a, .site-footer button { padding: 6px 0; background: none; border: 0; font: inherit; letter-spacing: 0; text-transform: none; color: #ccc; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer span { padding: 6px 0; }
+.site-footer a:hover, .site-footer button:hover { color: #f00; }
+button:focus-visible { outline: 2px solid #f00; outline-offset: 4px; }
+
+.cookie-box { position: fixed; left: 50%; bottom: 24px; z-index: 10000; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto; transform: translateX(-50%); padding: 24px; background: #000; border: 1px solid #f00; box-shadow: 0 0 40px rgba(255, 0, 0, .25); color: #ccc; }
+.cookie-box:focus { outline: none; }
+.cookie-box h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding-right: 48px; font: 600 .95rem 'IBM Plex Mono', monospace; letter-spacing: 2px; color: #fff; }
+.cookie-box p { font-size: .9rem; line-height: 1.5; }
+.cookie-box a { font: inherit; letter-spacing: 0; text-transform: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.cookie-box a:hover { color: #f00; }
+.cookie-x { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; background: none; border: 0; font: 400 1rem 'IBM Plex Mono', monospace; color: #fff; }
+.cookie-x:hover { color: #f00; }
+.cookie-actions { display: flex; gap: 12px; margin-top: 20px; }
+/* Accetta e Rifiuta uguali: nessuna delle due scelte va messa in evidenza */
+.cookie-actions button { flex: 1; min-height: 48px; background: #000; border: 1px solid #fff; font: 400 .9rem 'Space Mono', monospace; letter-spacing: 1px; text-transform: uppercase; color: #fff; }
+.cookie-actions button:hover { background: #f00; border-color: #f00; color: #000; }
+.cookie-link { display: inline-block; margin-top: 16px; font-size: .9rem !important; }
+
+.mini-video[hidden] { display: none; }
+.video-locked { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #000; }
+.video-locked[hidden] { display: none; }
+.video-locked img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(120%) brightness(.6); }
+.video-locked span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 8px 14px; border: 1px solid #fff; background: rgba(0, 0, 0, .7); font: 400 .8rem 'Space Mono', monospace; white-space: nowrap; color: #fff; }
+.video-locked:hover span { border-color: #f00; color: #f00; }
+
+.legal { max-width: 760px; color: #bbb; }
+.legal h2 { margin: 36px 0 10px; font: 600 1.05rem 'IBM Plex Mono', monospace; letter-spacing: 0; text-transform: none; color: #eee; }
+.legal p, .legal ul { margin-bottom: 12px; font-size: 1rem; line-height: 1.6; }
+.legal ul { padding-left: 20px; }
+.legal a { font: inherit; letter-spacing: 0; text-transform: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.legal a:hover { color: #f00; }
+.legal .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+.legal table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.legal th, .legal td { padding: 8px 12px 8px 0; border-bottom: 1px solid #333; text-align: left; vertical-align: top; }
+.legal th { color: #eee; }
+.legal td:first-child { overflow-wrap: anywhere; }
