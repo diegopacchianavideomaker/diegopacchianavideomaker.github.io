@@ -889,3 +889,6 @@ a:focus-visible, [tabindex]:focus-visible { outline: 2px solid #f00; outline-off
 .home-role { font-family: 'IBM Plex Mono', monospace; font-size: .95rem; letter-spacing: 3px; text-align: center; text-transform: uppercase; color: #eee; }
 .home-cta { margin-top: 32px; padding: 14px 28px; border: 1px solid #f00; font: 400 .85rem 'Space Mono', monospace; letter-spacing: 2px; color: #eee; }
 .home-cta:hover { background: #f00; color: #000; }
+.collective-link { flex-shrink: 0; padding: 16px 20px; border: 1px solid #555; transition: border-color .2s, transform .2s; }
+.collective-link img { display: block; }
+.collective-link:hover, .collective-link:focus-visible { border-color: #f00; transform: scale(1.03); }
